@@ -5,10 +5,11 @@ from jax import numpy as jnp
 from jax.random import PRNGKey
 
 from optax import tree_utils as otu
-from optax._src import base, transform, clipping
+from optax._src import base, transform
 from optax._src.numerics import safe_int32_increment
 from optax._src.utils import canonicalize_dtype
 from optax._src.combine import chain
+from optax import clip_by_global_norm
 
 from psgd_jax.utils import add_eps, apply_momentum
 
@@ -172,7 +173,7 @@ def scale_by_xmat(
 
         # clipping
         if update_global_norm_clip:
-            updates, _ = clipping.clip_by_global_norm(update_global_norm_clip).update(
+            updates, _ = clip_by_global_norm(update_global_norm_clip).update(
                 updates, base.EmptyState
             )
 
